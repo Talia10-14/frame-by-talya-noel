@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Le sapin des souvenirs</title>
+<style>
+*{margin:0}html,body{height:100%;overscroll-behavior:none}#decor{will-change:transform}body{background:#f6f7fb;overflow:hidden;touch-action:none}canvas{position:absolute;width:100%;height:100%;inset:0}#shadow{position:absolute;background:radial-gradient(ellipse closest-side,#565261aa,transparent);pointer-events:none}#tree{z-index:1;cursor:grab}#tree:active{cursor:grabbing}
+
+#music{position:fixed;z-index:5;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:grid;place-items:center;cursor:pointer;width:44px;height:44px;border-radius:50%;background:#ffffffe3;color:#144836;border:1px solid #ac925c62;box-shadow:0 2px 12px #63493117;touch-action:manipulation}
+#music:hover{background:white}#music:focus-visible{outline:2px solid #144836}
+#music:not(.playing) .on,#music.playing .off{display:none}
+#music.blocked::before{content:"Activer le son";position:absolute;right:50px;white-space:nowrap;font:500 13px system-ui;color:#144836;background:#fffffff2;border-radius:20px;padding:8px 13px;box-shadow:0 2px 12px #63493117;animation:hint 5s forwards}
+@keyframes hint{0%,85%{opacity:1}100%{opacity:0;visibility:hidden}}
+#voeux{position:fixed;inset:0;pointer-events:none;z-index:3}#tree,#dust{transform-origin:50% 75.4%}
+#signature{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:clamp(36px,4vw,56px);opacity:.48;filter:saturate(.58);height:auto;z-index:4;pointer-events:none}
+@media(max-height:520px){#signature{width:32px;bottom:max(10px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left))}}
+#guide{position:fixed;z-index:3;top:47%;left:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:12px;color:#164835;pointer-events:none;user-select:none;text-align:center;white-space:nowrap;transition:opacity .32s ease;font:500 clamp(15px,1.3vw,19px)/1.35 system-ui,sans-serif}
+#guide em{display:block;font:italic clamp(21px,2vw,29px)/1.25 Georgia,serif}
+#guide svg{width:26px;height:34px;color:#a57537;animation:indicate 1.7s ease-in-out infinite}
+#guide .swipe{display:none}
+#guide.away{opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s .32s}
+@media(pointer:coarse){#guide .swipe{display:block}#guide .wheel{display:none}#guide svg{transform:rotate(180deg);animation-direction:reverse;animation-name:swipeUp}}
+@keyframes indicate{0%,100%{translate:0 -4px}55%{translate:0 5px}}
+@keyframes swipeUp{0%,100%{translate:0 4px}55%{translate:0 -5px}}
+@media(max-height:500px){#guide{gap:5px;font-size:13px;top:42%}#guide em{font-size:18px}#guide svg{height:24px}}
+@media(prefers-reduced-motion:reduce){#guide svg{animation:none}}
+</style></head><body>
+<div id="guide">
+ <div><span class="wheel">Faites défiler vers le bas</span><span class="swipe">Glissez vers le haut</span><em>pour révéler le sapin</em></div>
+ <svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3v26m-8-8 8 8 8-8"/></svg>
+</div>
+<svg id="signature" viewBox="108 329 862 376" role="img" aria-label="Frame by Talya" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="orange" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .295  0 0 0 0 0  0 0 -1.08 0 1.04"/>
+</filter></defs>
+<image href="frame.webp" width="1024" height="1024" filter="url(#orange)"/>
+</svg><canvas hidden id="voeux" role="img" aria-label="Joyeux Noël"></canvas><script src="voeux.js"></script>
+<canvas id="decor" aria-hidden="true"></canvas>
+<canvas id="globes" aria-hidden="true"></canvas><canvas id="tree" tabindex="0" role="img" aria-label="Faites défiler vers le bas pour construire le sapin de souvenirs, vers le haut pour le défaire. Espace pour suspendre les vidéos."></canvas>
+<canvas id="dust" aria-hidden="true" style="pointer-events:none;z-index:2"></canvas><div id="shadow"></div><script src="globes.js"></script><script src="velours.js"></script><script src="film.js"></script><button type="button" id="music" aria-label="Activer la musique">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 9h4l5-4v14l-5-4H3z"/>
+<path class="off" d="m16 10 5 5m0-5-5 5"/>
+<path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+</svg></button><script src="music.js"></script>
+</body></html>
